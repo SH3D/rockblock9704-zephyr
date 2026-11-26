@@ -1,6 +1,19 @@
 # Changes
 
-## Unreleased
+## 0.4.0, 2026-11-26
+
+- Builds on Zephyr v4.5.0 as well as v4.4.0. 4.5 made
+  `uart_irq_update()` return `void`, and the receive interrupt used it as
+  its loop condition, so 0.3.0 does not compile on 4.5 ("void value not
+  ignored"). It is now called at the top of each pass, as Zephyr's own
+  samples do.
+- `CONFIG_RB9704` selects `CONFIG_RING_BUFFER` only before Zephyr 4.5.
+  From 4.5 the ring buffer is header-only, and that option brings back
+  the deprecated legacy implementation and a build warning. The check
+  compares `KERNELVERSION` in Kconfig. The rig bridge reads its ring with
+  `ring_buf_peek()` and `ring_buf_get()` in place of the claim API, which
+  is legacy from 4.5, and gates the option the same way.
+- The standalone manifest pins Zephyr v4.5.0.
 
 - `rbtest` in the shell sample: airtime tests with a payload that can be
   checked at the other end. `rbtest small` sends a few 32-byte messages

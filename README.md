@@ -25,6 +25,17 @@ and is mirrored to
 Open issues and pull requests on the GitHub mirror; the Gitea instance does
 not allow public sign-ups.
 
+## Zephyr versions
+
+The module builds and its tests pass on Zephyr v4.4.0 and v4.5.0. Use
+0.4.0 or later with Zephyr 4.5: 0.3.0 does not compile there, because
+4.5 changed `uart_irq_update()` to return `void` and the module's
+receive interrupt used its value. 0.4.0 calls it the way Zephyr's own 4.5
+samples do. It also selects `CONFIG_RING_BUFFER` only before 4.5, since
+the ring buffer needs no option from 4.5 on and that option there brings
+back the deprecated implementation. `CHANGELOG.md` has the detail and
+`docs/TESTING.md` what was run on each.
+
 ## Ground Control's library
 
 This module does not reimplement or fork the protocol. Ground Control's
@@ -89,7 +100,7 @@ library, pinned, at the path the module looks in, and nothing else:
 ```yaml
     - name: rockblock9704-zephyr
       url: https://github.com/SH3D/rockblock9704-zephyr
-      revision: v0.3.0
+      revision: v0.4.0
       path: modules/lib/rockblock9704-zephyr
       import:
         name-allowlist:

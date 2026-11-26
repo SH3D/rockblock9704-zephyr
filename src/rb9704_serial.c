@@ -118,7 +118,14 @@ static void modem_uart_isr(const struct device *dev, void *user_data)
 {
 	ARG_UNUSED(user_data);
 
-	while (uart_irq_update(dev) && uart_irq_rx_ready(dev)) {
+	/* uart_irq_update() is void since Zephyr 4.5; the STM32, ESP32
+	 * and native drivers returned 1 from it before that. */
+	while (true) {
+		uart_irq_update(dev);
+		if (uart_irq_rx_ready(dev) <= 0) {
+			break;
+		}
+
 		uint8_t tmp[64];
 		int n = uart_fifo_read(dev, tmp, sizeof(tmp));
 		int keep = 0;

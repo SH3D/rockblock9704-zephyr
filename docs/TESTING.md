@@ -174,4 +174,18 @@ all three control lines wired. Those were the first messages through a
 real modem and a satellite. `boards/stamp_c3.md` has the pins, the runs
 and the P_EN fault found on the way.
 
+On 2026-11-26, 0.4.0 on Zephyr v4.4.0 and v4.5.0, in the WII6
+workspace, with the same Ground Control library:
+
+| Level | v4.4.0 | v4.5.0 |
+| --- | --- | --- |
+| Python: fake, command line, binding, and `native_sim/native/64` against the fake | 37 pass, 2 skip (no real modem) | 37 pass, 2 skip |
+| The shell sample built for NUCLEO-U575ZI-Q, XIAO ESP32S3, ESP32-S3-DevKitC, ESP32 DevKitC and M5Stamp-C3 | all build | all build |
+| The Stamp-C3 with `overlay-wifi.conf` and with `overlay-large.conf`, both rig overlays, the bridge on the Nucleo and on the XIAO | all build | all build |
+
+`CONFIG_RING_BUFFER` is selected on 4.4.0 and not on 4.5.0, and no build
+on either gave a warning. Nothing has run on a board under 4.5 yet: the
+rig and real modem runs above were on v4.4.0. 0.3.0 does not build on
+4.5.
+
 Not yet: an MT message down to the board.
