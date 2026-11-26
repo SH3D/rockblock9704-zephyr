@@ -32,10 +32,11 @@ manifest:
       revision: ab37e8ac7711e1ba8061835a0685c25b6069e767
       path: modules/lib/rockblock9704
 
-    # Zephyr v4.4.0, for working on this module alone. Tested with it.
+    # Zephyr v4.5.0, for working on this module alone. The module is
+    # tested with v4.4.0 (684c9e8f32e4373a21098559f748f06915f950c9) too.
     - name: zephyr
       remote: zephyrproject
-      revision: 684c9e8f32e4373a21098559f748f06915f950c9
+      revision: 41d10b59730406bbab4ca9f1fbbe9e96aafb4966
       import:
         name-allowlist:
           - cmsis_6
